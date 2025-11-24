@@ -1,156 +1,229 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Neurociencia del Emocionar</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neurociencia del Emocionar – Interactivo</title>
 
-<style>
-  body {
-    background: #f5f6fa;
-    font-family: system-ui, sans-serif;
-    margin: 0;
-    padding: 2rem;
-    display: flex;
-    justify-content: center;
-  }
-
-  .content-wrapper {
-    max-width: 900px;
-    width: 100%;
-  }
-
-  .card {
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 1.8rem 2rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
-  }
-
-  h2 {
-    margin: 0 0 0.2rem 0;
-  }
-
-  .subtitle {
-    margin: 0;
-    font-size: 0.95rem;
-    color: #666;
-  }
-
-  h3 {
-    margin-top: 1.7rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-
-  .info-card {
-    background: #f9fafb;
-    border-radius: 12px;
-    padding: 1rem;
-    border: 1px solid #e6e6e6;
-  }
-
-  .info-card h4 {
-    margin: 0 0 0.3rem;
-  }
-
-  .recommendation-box {
-    background: #eef3ff;
-    border-left: 5px solid #4e73df;
-    border-radius: 10px;
-    padding: 1rem 1.2rem;
-    margin-top: 1.4rem;
-  }
-
-  .video-container {
-    margin-top: 1.7rem;
-  }
-
-  .video-placeholder {
-    background: #f9fafb;
-    padding: 1.4rem 1.2rem;
-    border-radius: 12px;
-    border: 1px solid #e5e5e5;
-  }
-
-  @media (max-width: 600px) {
-    .card { padding: 1.4rem 1rem; }
-  }
-</style>
+  <style>
+    body {
+      background: #f5f6fa;
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+    }
+    .content-wrapper {
+      max-width: 900px;
+      width: 100%;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+      position: relative;
+    }
+    h2 {
+      margin: 0 0 0.2rem 0;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #666;
+    }
+    h3 {
+      margin-top: 1.7rem;
+      margin-bottom: 0.5rem;
+    }
+    p {
+      line-height: 1.6;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .info-card {
+      background: #f9fafb;
+      border-radius: 12px;
+      padding: 1rem;
+      border: 1px solid #e6e6e6;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .info-card h4 {
+      margin: 0 0 0.3rem;
+    }
+    .info-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      background: #eef7ff;
+    }
+    /* Pop-up overlay */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+    .popup-content {
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 18px;
+      padding: 1.6rem 1.8rem;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      position: relative;
+    }
+    .popup-content h4 {
+      margin-top: 0;
+      margin-bottom: 0.6rem;
+    }
+    .popup-close {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.9rem;
+      background: transparent;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: #475569;
+    }
+    .popup-note {
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    /* Animation on appear */
+    .fade-in {
+      animation: fadeInUp 0.6s ease forwards;
+      opacity: 0;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <div class="content-wrapper">
-  <section class="card">
+  <section class="card fade-in">
     <h2>🧠 Neurociencia del emocionar</h2>
     <p class="subtitle">La biología de nuestras emociones (basado en Maturana)</p>
 
     <h3>Comprendiendo las emociones desde la biología</h3>
     <p>
-      <strong>"Nuestras emociones determinan el espacio de acciones posibles."</strong>  
-      No son “buenas” o “malas”: simplemente abren o cierran caminos. Comprenderlas nos permite elegir 
-      cómo queremos actuar.
+      <strong>"Nuestras emociones determinan el espacio de acciones posibles."</strong>
+      No son “buenas” o “malas”: simplemente abren o cierran caminos. Comprenderlas nos permite elegir cómo queremos actuar.
     </p>
-
     <p>
-      Desde el enfoque de <strong>Humberto Maturana</strong>, las emociones son dominios de acción: 
-      configuraciones corporales que habilitan o limitan posibilidades para convivir y trabajar. 
+      Desde el enfoque de <strong>Humberto Maturana</strong>, las emociones son <em>dominios de acción</em>: configuraciones corporales que habilitan o limitan posibilidades para convivir y trabajar. :contentReference[oaicite:2]{index=2}
     </p>
 
-    <h3>Los tres elementos del emocionar</h3>
+    <h3>Los tres elementos del emocionar (haz clic para ver más)</h3>
     <div class="card-grid">
-      <div class="info-card">
+      <div class="info-card" data-id="estados">
         <h4>🫀 Estados corporales</h4>
         <p>Las emociones se manifiestan primero en el cuerpo: tensión, calma, respiración, postura.</p>
       </div>
-
-      <div class="info-card">
+      <div class="info-card" data-id="lenguaje">
         <h4>💬 Lenguaje emocional</h4>
         <p>Cómo nombramos y comunicamos lo que sentimos influye en cómo lo vivimos.</p>
       </div>
-
-      <div class="info-card">
+      <div class="info-card" data-id="accion">
         <h4>⚡ Acción posible</h4>
         <p>Cada emoción abre o cierra caminos: invita o bloquea ciertos comportamientos.</p>
       </div>
     </div>
 
-    <h3>¿Cómo funciona en el cerebro?</h3>
-    <ul>
-      <li><strong>Sistema límbico:</strong> centro emocional del cerebro.</li>
-      <li><strong>Amígdala:</strong> gestiona respuestas rápidas (alarma, defensa, huida).</li>
-      <li><strong>Corteza prefrontal:</strong> permite regular emociones y reflexionar antes de actuar.</li>
-      <li><strong>Neuroplasticidad:</strong> el cerebro puede aprender nuevas respuestas emocionales.</li>
-    </ul>
-
-    <div class="recommendation-box">
-      <h4>🎯 Principio clave</h4>
-      <p>
-        "Toda emoción configura un espacio de acciones posibles. Educar emocionalmente es también educar 
-        para transformar la convivencia y la efectividad laboral."
-      </p>
-    </div>
-
-    <div class="video-container">
-      <div class="video-placeholder">
-        <h3>🎥 Meditación guiada micro (20 segundos)</h3>
-        <p><strong>"Respira y observa tu estado"</strong></p>
-        <p style="margin-top: 15px; font-size: 0.9em;">
-          Cierra los ojos, inhala por 4 segundos, retén 4 segundos, exhala por 6.  
-          Observa qué emoción predomina en ti ahora.
-        </p>
-      </div>
-    </div>
-
   </section>
 </div>
+
+<!-- Pop-up overlay element -->
+<div class="popup-overlay" id="popup-overlay">
+  <div class="popup-content" id="popup-content">
+    <button class="popup-close" id="popup-close">&times;</button>
+    <h4 id="popup-title"></h4>
+    <div id="popup-body"></div>
+    <p class="popup-note">Haz clic fuera del recuadro o en la “×” para cerrar.</p>
+  </div>
+</div>
+
+<script>
+  // Data para cada “info-card”
+  const popData = {
+    estados: {
+      title: '🫀 Estados corporales',
+      body: `
+        <p>Las emociones se viven primero en el cuerpo: cuando estamos tensos, nuestra respiración se acelera, 
+        el pulso sube, el cuerpo se prepara para actuar. Según Maturana, estas disposiciones corporales 
+        <strong>especifican el dominio de acción en que nos movemos</strong>. :contentReference[oaicite:3]{index=3}</p>
+        <p>Ejemplo: En una reunión donde te sientes presionado, tu cuerpo puede activarse – “modo alerta” – y 
+        te hace actuar rápido, sin pausa. Si reconoces ese estado, puedes elegir frenar y responder de otra forma.</p>
+      `
+    },
+    lenguaje: {
+      title: '💬 Lenguaje emocional',
+      body: `
+        <p>El lenguaje no solo comunica emociones: las co-construye. Maturana señala que cuando cambia la emoción, 
+        cambia el dominio de acción. :contentReference[oaicite:4]{index=4}</p>
+        <p>Ejemplo: Si dices “Estoy muy estresado”, tu lenguaje anuncia un dominio de acción orientado al conflicto. 
+        Si dices “Me siento presionado pero quiero responder con calma”, cambias el dominio.</p>
+      `
+    },
+    accion: {
+      title: '⚡ Acción posible',
+      body: `
+        <p>Cada emoción abre ciertas acciones y bloquea otras. Por ejemplo: la ira puede abrir “atacar verbalmente” pero 
+        cerrar “escuchar”. Maturana lo resume: “Las emociones corresponden a los dominios de acción en que nos movemos”. :contentReference[oaicite:5]{index=5}</p>
+        <p>Ejemplo: Si reconoces que estás en ira, puedes elegir cambiar al dominio de acción “escucha” o “preguntar” en lugar de “responder agresivo”.</p>
+      `
+    }
+  };
+
+  // Evento para click en info-cards
+  document.querySelectorAll('.info-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const id = card.getAttribute('data-id');
+      const data = popData[id];
+      if (data) {
+        document.getElementById('popup-title').textContent = data.title;
+        document.getElementById('popup-body').innerHTML = data.body;
+        document.getElementById('popup-overlay').style.display = 'flex';
+      }
+    });
+  });
+
+  // Cierre pop-up
+  document.getElementById('popup-close').addEventListener('click', () => {
+    document.getElementById('popup-overlay').style.display = 'none';
+  });
+  document.getElementById('popup-overlay').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('popup-overlay')) {
+      document.getElementById('popup-overlay').style.display = 'none';
+    }
+  });
+
+  // Agregar clase fade-in tras pequeño retardo
+  window.addEventListener('load', () => {
+    document.querySelector('.card').classList.add('fade-in');
+  });
+</script>
 
 </body>
 </html>
